@@ -16,6 +16,7 @@ aliases:
 ## Games
 
 - [Jurassic Balloon](/jurassic-balloon/) — Pilot a makeshift hot-air balloon through a prehistoric wilderness. Play the first five levels free in your browser.
+- [Jurassic Balloon: Above the Clouds](/above-the-clouds/) — Dodge pterosaurs and beat your best distance in a free standalone game based on the Endurance minigame. In development.
 
 ## Software
 
