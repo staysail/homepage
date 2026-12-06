@@ -7,6 +7,7 @@ image_alt: A hot-air balloon glides above a family of dinosaurs in Fern Valley.
 image_width: 1280
 image_height: 720
 itch: https://staysailgames.itch.io/jurassic-balloon
+itch_community: true
 status: Five-level browser preview
 outputs: [HTML]
 screenshots:

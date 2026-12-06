@@ -12,6 +12,9 @@
       {{- with .Params.status }}
       <span class="jb-preview">{{ . }}</span>
       {{- end }}
+      {{- with site.GetPage "/above-the-clouds" }}
+      <a class="jb-hero-link" href="{{ .RelPermalink }}#licensing-and-evaluation-builds">{{ if ne $.Section .Section }}Above the Clouds licensing and evaluation builds{{ else }}Licensing and evaluation builds{{ end }}</a>
+      {{- end }}
     </div>
     <img src="{{ .Params.image | relURL }}" width="{{ .Params.image_width }}" height="{{ .Params.image_height }}" fetchpriority="high"
          alt="{{ .Params.image_alt }}">
@@ -33,7 +36,9 @@
       {{- if or .Params.itch $privacy }}
       <ul class="jb-links">
         {{- with .Params.itch }}
+        {{- if $.Params.itch_community }}
         <li><a href="{{ . }}/community">itch.io community</a></li>
+        {{- end }}
         <li><a href="{{ . }}/devlog">Development log</a></li>
         {{- end }}
         {{- with $privacy }}
