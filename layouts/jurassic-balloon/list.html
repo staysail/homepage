@@ -1,23 +1,30 @@
 {{ define "header" }}{{ "" }}{{ end }}
 
 {{ define "main" }}
-<main id="jurassic-balloon" class="jb">
+<main id="{{ .Section }}" class="jb">
   <section class="jb-hero" aria-labelledby="jb-title">
     <div class="jb-hero-copy">
       <h1 id="jb-title">{{ .Title }}</h1>
       <p>{{ .Params.subtitle }}</p>
-      <a class="jb-play" href="{{ .Params.itch }}">Play free on itch.io</a>
-      <span class="jb-preview">Five-level browser preview</span>
+      {{- with .Params.itch }}
+      <a class="jb-play" href="{{ . }}">Play free on itch.io</a>
+      {{- end }}
+      {{- with .Params.status }}
+      <span class="jb-preview">{{ . }}</span>
+      {{- end }}
+      {{- with site.GetPage "/above-the-clouds" }}
+      <a class="jb-hero-link" href="{{ .RelPermalink }}#licensing-and-evaluation-builds">{{ if ne $.Section .Section }}Above the Clouds licensing and evaluation builds{{ else }}Licensing and evaluation builds{{ end }}</a>
+      {{- end }}
     </div>
-    <img src="{{ .Params.image | relURL }}" width="1280" height="720" fetchpriority="high"
-         alt="A hot-air balloon glides above a family of dinosaurs in Fern Valley.">
+    <img src="{{ .Params.image | relURL }}" width="{{ .Params.image_width }}" height="{{ .Params.image_height }}" fetchpriority="high"
+         alt="{{ .Params.image_alt }}">
   </section>
 
   <div class="jb-body">
     <div class="jb-gallery" aria-label="Gameplay screenshots" role="group">
       {{ range .Params.screenshots }}
       <figure>
-        <img src="{{ printf "jurassic-balloon/%s" .image | relURL }}" width="1280" height="720" loading="lazy" alt="{{ .alt }}">
+        <img src="{{ printf "%s/%s" $.Section .image | relURL }}" width="1280" height="720" loading="lazy" alt="{{ .alt }}">
         <figcaption>{{ .title }}</figcaption>
       </figure>
       {{ end }}
@@ -25,11 +32,20 @@
 
     <div class="jb-details">
       {{ .Content }}
+      {{- $privacy := .GetPage "./privacy" }}
+      {{- if or .Params.itch $privacy }}
       <ul class="jb-links">
-        <li><a href="{{ .Params.itch }}/community">itch.io community</a></li>
-        <li><a href="{{ .Params.itch }}/devlog">Development log</a></li>
-        <li>{{ with .GetPage "privacy" }}<a href="{{ .RelPermalink }}">Privacy policy</a>{{ end }}</li>
+        {{- with .Params.itch }}
+        {{- if $.Params.itch_community }}
+        <li><a href="{{ . }}/community">itch.io community</a></li>
+        {{- end }}
+        <li><a href="{{ . }}/devlog">Development log</a></li>
+        {{- end }}
+        {{- with $privacy }}
+        <li><a href="{{ .RelPermalink }}">Privacy policy</a></li>
+        {{- end }}
       </ul>
+      {{- end }}
     </div>
   </div>
 </main>

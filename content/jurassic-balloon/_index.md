@@ -3,7 +3,12 @@ title: Jurassic Balloon
 description: Fly a makeshift hot-air balloon through a prehistoric wilderness. Play the five-level development preview free in your browser.
 subtitle: A makeshift balloon. A prehistoric world. A very questionable escape plan.
 image: jurassic-balloon/fern-valley.jpg
+image_alt: A hot-air balloon glides above a family of dinosaurs in Fern Valley.
+image_width: 1280
+image_height: 720
 itch: https://staysailgames.itch.io/jurassic-balloon
+itch_community: true
+status: Five-level browser preview
 outputs: [HTML]
 screenshots:
   - image: thunderhead-pass.jpg
@@ -36,6 +41,8 @@ Want to try Jurassic Balloon on iOS or Android? Email [games@staysail.tech](mail
 Two episodes are already playable in development builds. We’re aiming for six episodes, with new landscapes, prehistoric encounters, and ways to fly. We’ve built a forward boost for Episode 2 and are exploring ballast, venting, and a Legend difficulty.
 
 We’re building for Android and iOS first, with desktop versions planned. Our goal is to keep Episode 1 free and offer a single purchase to unlock the full game, with ad-free play and DRM-free desktop releases. These plans may change during development.
+
+We’re also developing [Jurassic Balloon: Above the Clouds](/above-the-clouds/), a free standalone game based on the Endurance minigame.
 
 ## Feedback and support
 

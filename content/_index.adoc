@@ -10,3 +10,4 @@ Learn more about link:/about/[Staysail Systems, Inc.],
 our link:/team/[team], and our link:/projects/[projects].
 
 Try link:/jurassic-balloon/[Jurassic Balloon], our prehistoric balloon adventure.
+For quick flights, see link:/above-the-clouds/[Jurassic Balloon: Above the Clouds], our standalone Endurance game.
